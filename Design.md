@@ -89,7 +89,7 @@ mdat は meta より前に置きます。
 
 # 既知の制限
 
-- IO_ISOBMFF の制限をそのまま受け継ぐ ([IO_ISOBMFF の既知の制限](https://github.com/yoya/IO_ISOBMFF/wiki/Design#既知の制限))。特に、libheif 1.23 の heif-enc が作る HEIC は、hvcC の予約ビットのために parse できない。
+- IO_ISOBMFF の制限をそのまま受け継ぐ ([IO_ISOBMFF の既知の制限](https://github.com/yoya/IO_ISOBMFF/wiki/Design#既知の制限))。
 - `fromHEVC()` は最初の IDR の NAL ユニット 1 つだけを使う。複数のスライスに分かれたピクチャは壊れた画像になり、SEI なども入らない。
 - `fromHEVC()` は clap を作らない。SPS の conformance window で切り取る大きさのストリームでは、ispe が切り取る前の大きさになる。
 - `toHEVC()` は hvcC を持つ item だけを取り出せる。hvcC の無い item (grid などの派生画像や Exif) を指定すると、警告が出たうえで、データがそのまま出る。grid は元のタイルの item を指定する。
