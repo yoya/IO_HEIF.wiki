@@ -11,7 +11,7 @@ IO_HEIF が足したメソッドの一覧です。fromHEVC が作る box と toH
 |---|---|
 | `fromHEVC($hevcdata, $opts = array())` | HEVC のバイトストリーム (Annex B) の最初の IDR ピクチャから、1 枚の画像の box の木を `boxTree` に入れる。書き出すには続けて `build()`。`$opts` は使わない |
 | `toHEVC($opts = array())` | 選んだ item を HEVC のバイトストリームで標準出力に書く。返り値は無い。`$opts` は下の表 |
-| `getHEVCBuildInfo($boxList)` | iloc・ipco・ipma から、item ごとの extent、property、hvcC、auxC の表を作って返す ([[設計|Design]] の「getHEVCBuildInfo の返り値」) |
+| `getHEVCBuildInfo($boxList)` | iloc・ipco・ipma から、item ごとの extent、property、hvcC、auxC の表を作って返す ([設計](https://github.com/yoya/IO_HEIF/wiki/Design) の「getHEVCBuildInfo の返り値」) |
 | `getHEVCBuildInfoBoxList($boxList)` / `getHEVCBuildInfoBox($box)` | `getHEVCBuildInfo()` の中で使う |
 
 `toHEVC()` の `$opts` です。
