@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d2a"/></marker>
+  </defs>
+  <rect width="780" height="400" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">libheif.heic の item と property</text>
+  <text x="20" y="48" fill="#333">item (iinf / iloc)</text>
+  <g stroke="#333">
+    <rect x="60" y="60" width="200" height="50" fill="#cfe3ff" stroke-width="2"/>
+    <rect x="60" y="130" width="200" height="50" fill="#e2f2ff"/>
+    <rect x="60" y="200" width="200" height="50" fill="#e2f2ff"/>
+    <rect x="60" y="270" width="200" height="50" fill="#e2f2ff"/>
+  </g>
+  <g fill="#222">
+    <text x="70" y="80">item 1  hvc1  128x128</text><text x="70" y="98" font-size="11">主画像 (pitm)</text>
+    <text x="70" y="150">item 2  hvc1  128x128</text><text x="70" y="168" font-size="11">主画像の透過</text>
+    <text x="70" y="220">item 3  hvc1  64x64 → 32x32</text><text x="70" y="238" font-size="11">サムネイル</text>
+    <text x="70" y="290">item 4  hvc1  64x64 → 32x32</text><text x="70" y="308" font-size="11">サムネイルの透過</text>
+  </g>
+  <!-- iref -->
+  <g fill="none" stroke="#2f7d2a" stroke-width="1.5">
+    <path d="M60,155 C36,150 36,90 58,85" marker-end="url(#g)"/>
+    <path d="M60,225 C24,210 24,100 58,92" marker-end="url(#g)"/>
+    <path d="M60,295 C40,290 40,230 58,226" marker-end="url(#g)"/>
+  </g>
+  <g fill="#2f7d2a" font-size="11">
+    <text x="268" y="150">auxl (2 → 1)</text>
+    <text x="268" y="222">thmb (3 → 1)</text>
+    <text x="268" y="292">auxl (4 → 3)</text>
+  </g>
+  <text x="440" y="48" fill="#333">property (ipco、1 から番号)</text>
+  <g stroke="#333">
+    <rect x="440" y="58" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="82" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="106" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="130" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="154" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="178" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="202" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="226" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="250" width="150" height="22" fill="#fff6cc"/>
+    <rect x="440" y="274" width="150" height="22" fill="#ffe2e2"/>
+    <rect x="440" y="298" width="150" height="22" fill="#fff6cc"/>
+  </g>
+  <g fill="#222" font-size="11">
+    <text x="448" y="73">[1] hvcC カラー 128</text>
+    <text x="448" y="97">[2] colr nclx</text>
+    <text x="448" y="121">[3] ispe 128x128</text>
+    <text x="448" y="145">[4] pixi 8,8,8</text>
+    <text x="448" y="169">[5] hvcC 白黒 128</text>
+    <text x="448" y="193">[6] pixi 8</text>
+    <text x="448" y="217">[7] auxC 透過</text>
+    <text x="448" y="241">[8] hvcC カラー 64</text>
+    <text x="448" y="265">[9] ispe 64x64</text>
+    <text x="448" y="289">[10] clap 32x32 (変換)</text>
+    <text x="448" y="313">[11] hvcC 白黒 64</text>
+  </g>
+  <!-- ipma -->
+  <g fill="#555" font-size="11">
+    <text x="610" y="73">← item 1</text>
+    <text x="610" y="97">← item 1, 3</text>
+    <text x="610" y="121">← item 1, 2</text>
+    <text x="610" y="145">← item 1, 3</text>
+    <text x="610" y="169">← item 2</text>
+    <text x="610" y="193">← item 2, 4</text>
+    <text x="610" y="217">← item 2, 4</text>
+    <text x="610" y="241">← item 3</text>
+    <text x="610" y="265">← item 3, 4</text>
+    <text x="610" y="289">← item 3, 4</text>
+    <text x="610" y="313">← item 4</text>
+  </g>
+  <path d="M262,85 L436,85" fill="none" stroke="#c46a00" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="330" y="78" fill="#c46a00" font-size="11">ipma</text>
+  <text x="20" y="350" fill="#333">緑の矢印: iref (from → to)。右の「← item」: ipma でその property を結びつける item。同じ property を共有できる</text>
+  <text x="20" y="372" fill="#333">データは、どの item も mdat の中にあり、iloc が位置を持つ (base_offset 1029, 1137, 1200, 1251)</text>
+</svg>
