@@ -44,6 +44,18 @@ composer を使わないときは、それぞれを clone して include_path �
 | [サンプル一覧](https://github.com/yoya/IO_HEIF/wiki/Samples) | `sample/` のスクリプトの使い方と出力例 |
 | [HEIF 形式](https://github.com/yoya/IO_HEIF/wiki/Format) | HEIF の構造の解説 (入門から実務まで、図付き) |
 
+# 関連ライブラリ
+
+| ライブラリ | 関係 |
+|---|---|
+| [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
+| [IO_ISOBMFF](https://github.com/yoya/IO_ISOBMFF/wiki) | box の解釈を IO_ISOBMFF から継承する (依存) |
+| [IO_HEVC](https://github.com/yoya/IO_HEVC/wiki) | 画像データ (HEVC) の解釈に使う (依存) |
+| [IO_ICC](https://github.com/yoya/IO_ICC/wiki) | colr の ICC プロファイルを読む (IO_ISOBMFF を通した依存) |
+| [IO_AVIF](https://github.com/yoya/IO_AVIF/wiki) | 同じ HEIF の仕組みで AV1 を使う画像形式 |
+
+ほかの画像の形式: [IO_PNG](https://github.com/yoya/IO_PNG/wiki), [IO_JPEG](https://github.com/yoya/IO_JPEG/wiki), [IO_JPEGXR](https://github.com/yoya/IO_JPEGXR/wiki), [IO_JPEG2000](https://github.com/yoya/IO_JPEG2000/wiki), [IO_GIF](https://github.com/yoya/IO_GIF/wiki), [IO_TIFF](https://github.com/yoya/IO_TIFF/wiki), [IO_WebP](https://github.com/yoya/IO_WebP/wiki), [IO_Exif](https://github.com/yoya/IO_Exif/wiki)。IO_* の全体は [IO_Bit の Wiki](https://github.com/yoya/IO_Bit/wiki) の一覧にあります。
+
 # テスト
 
 ```
