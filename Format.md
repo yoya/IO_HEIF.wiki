@@ -339,6 +339,23 @@ box と property の解釈は IO_ISOBMFF が行い、上の表の property は i
 IO_HEIF が足すのは HEVC との変換で、1 枚の画像の HEIC を作ることと、hvcC を持つ item を HEVC で取り出すことができます。
 グリッドの組み立てや画像の復号はしません。細かい制限は [[設計|Design]] の「既知の制限」と、[IO_ISOBMFF の既知の制限](https://github.com/yoya/IO_ISOBMFF/wiki/Design#既知の制限) にあります。
 
+## グリッド画像の primary item から何を取り出せるか
+
+`multi.heic` の primary item は `grid`。その item の extent を取り出しても、4 枚分の HEVC 符号列は得られない。`idat` に入っているのはグリッドの行列数と出力寸法を持つ派生画像の記述子で、タイルは `dimg` の参照先にある。参照の順番がタイルの配置順になる。
+
+同じファイルには独自の `hvcC` を持つサムネイルもあり、そのデータは 2 extent に分かれている。タイルを選ぶ順序、1 item 内で extent を連結する順序、NAL unit の区切りはそれぞれ別の情報から決まる。
+
+```mermaid
+flowchart TD
+A["pitm が指す grid"] -->|iloc| B["idat のグリッド記述子"]
+A -->|dimg| C["配置順の 4 タイル"]
+C --> D["各タイルの符号列"]
+B --> E["出力キャンバス"]
+D --> E
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_HEIF/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_HEIF/blob/master/tests/run.php)
+
 ## 仕様
 
 - ISO/IEC 23008-12 Image File Format (HEIF、有償)
