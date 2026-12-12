@@ -44,9 +44,9 @@ AVIF は同じ仕組みで AV1 の画像を入れたものです ([AVIF 形式](
 
 HEIF のファイルの中身は、meta の中の目録で表します。
 
-- **item**: 画像 1 枚や Exif のような、データのまとまりです。番号 (item ID) と種類 (`hvc1` など) を持ちます。
-- **property**: item の性質 (幅と高さ、色、HEVC の設定など) です。ipco に一列に並べ、ipma で「どの item にどの property が付くか」を表します。同じ property を複数の item で共有できます。
-- **参照**: iref で item どうしを結びます (「item 3 は item 1 のサムネイル」など)。
+- item: 画像 1 枚や Exif のような、データのまとまりです。番号 (item ID) と種類 (`hvc1` など) を持ちます。
+- property: item の性質 (幅と高さ、色、HEVC の設定など) です。ipco に一列に並べ、ipma で「どの item にどの property が付くか」を表します。同じ property を複数の item で共有できます。
+- 参照: iref で item どうしを結びます (「item 3 は item 1 のサムネイル」など)。
 
 ![libheif.heic の item と property](https://raw.githubusercontent.com/wiki/yoya/IO_HEIF/images/heif-items.svg)
 
@@ -137,8 +137,8 @@ Warning:
 
 iprp は、ipco と ipma を入れるコンテナです (FullBox ではない)。
 
-- **ipco**: property の box をただ並べたものです (FullBox ではない)。並んだ順に 1 から番号が付きます。
-- **ipma** (FullBox): item ごとに、付ける property の番号の列を持ちます。
+- ipco: property の box をただ並べたものです (FullBox ではない)。並んだ順に 1 から番号が付きます。
+- ipma (FullBox): item ごとに、付ける property の番号の列を持ちます。
 
 | 大きさ | 内容 | IO_ISOBMFF のキー |
 |---|---|---|
@@ -306,19 +306,19 @@ essential の property で知らないものがあれば、その item は表示
 
 ## よくある落とし穴・互換性
 
-- **hvcC の reserved のビット**: NAL ユニットの配列の 2 ビット目は仕様では 0 ですが、libheif 1.23 は 1 を書きます (`libheif.heic` でも 1)。IO_ISOBMFF は、`restrict` が無ければこの値を `reserved` に残してそのまま書き戻します。
-- **サムネイルの大きさ**: libheif はサムネイルを符号化しやすい大きさで作り、clap で切り取ります。ispe だけを見ると大きさを間違えます。
-- **回転**: irot と imir は画像そのものではなく property なので、無視すると向きが変わります。
-- **ICC と nclx**: colr が 2 つ (nclx と prof) ある画像もあります。
-- **Exif の位置**: Exif の item のデータの先頭 4 バイトは、TIFF ヘッダまでのずれです。そのまま Exif として読むと失敗します。
-- **mdat の位置**: libheif は mdat を最後に、IO_HEIF の `fromHEVC()` は meta より前に置きます。どちらも正しい形です。
+- hvcC の reserved のビット: NAL ユニットの配列の 2 ビット目は仕様では 0 ですが、libheif 1.23 は 1 を書きます (`libheif.heic` でも 1)。IO_ISOBMFF は、`restrict` が無ければこの値を `reserved` に残してそのまま書き戻します。
+- サムネイルの大きさ: libheif はサムネイルを符号化しやすい大きさで作り、clap で切り取ります。ispe だけを見ると大きさを間違えます。
+- 回転: irot と imir は画像そのものではなく property なので、無視すると向きが変わります。
+- ICC と nclx: colr が 2 つ (nclx と prof) ある画像もあります。
+- Exif の位置: Exif の item のデータの先頭 4 バイトは、TIFF ヘッダまでのずれです。そのまま Exif として読むと失敗します。
+- mdat の位置: libheif は mdat を最後に、IO_HEIF の `fromHEVC()` は meta より前に置きます。どちらも正しい形です。
 
 ## 安全 (攻撃に使われる点)
 
-- **大きさ**: ispe やグリッドの出力の大きさを巨大にして、復号の前に大量のメモリを取らせます。出力の大きさに上限を設けます。
-- **参照の輪**: `dimg` で自分自身を材料にしたり、輪にしたりできます。たどった item を覚えておきます。
-- **property の番号**: ipma の番号が ipco の数を超えることがあります。
-- **データの位置**: iloc の範囲がファイルや idat の外を指すことがあります。
+- 大きさ: ispe やグリッドの出力の大きさを巨大にして、復号の前に大量のメモリを取らせます。出力の大きさに上限を設けます。
+- 参照の輪: `dimg` で自分自身を材料にしたり、輪にしたりできます。たどった item を覚えておきます。
+- property の番号: ipma の番号が ipco の数を超えることがあります。
+- データの位置: iloc の範囲がファイルや idat の外を指すことがあります。
 - 共通の注意は [ISOBMFF 形式](https://github.com/yoya/IO_ISOBMFF/wiki/Format) の「安全」にあります。
 
 ## 道具
@@ -341,9 +341,9 @@ IO_HEIF が足すのは HEVC との変換で、1 枚の画像の HEIC を作る�
 
 ## グリッド画像の primary item から何を取り出せるか
 
-`multi.heic` の primary item は `grid`。その item の extent を取り出しても、4 枚分の HEVC 符号列は得られない。`idat` に入っているのはグリッドの行列数と出力寸法を持つ派生画像の記述子で、タイルは `dimg` の参照先にある。参照の順番がタイルの配置順になる。
+`multi.heic` の主画像 (pitm) は `grid` の item です。この item の extent を取り出しても、4 枚のタイルの HEVC のデータは出てきません。`idat` に入っているのは、グリッドの行と列の数と出力の大きさを書いた 8 バイトだけで、タイルは `dimg` の参照先の item にあります。参照の並びがタイルの並び (左上から行ごと) です。
 
-同じファイルには独自の `hvcC` を持つサムネイルもあり、そのデータは 2 extent に分かれている。タイルを選ぶ順序、1 item 内で extent を連結する順序、NAL unit の区切りはそれぞれ別の情報から決まる。
+同じファイルには、自分の `hvcC` を持つサムネイルもあり、そのデータは 2 つの extent に分かれています。タイルの順は `dimg` の並び、1 つの item の中のバイトの順は extent の並び、NAL ユニットの区切りは前に付いた長さで決まります。
 
 ```mermaid
 flowchart TD
