@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" font-family="sans-serif" font-size="12">
+  <rect width="820" height="260" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">extent をまたぐ NAL ユニットの長さ (multi.heic のサムネイル、item 6)</text>
+  <text x="20" y="48" fill="#666" font-size="11">iloc の extent 1 は 0x3f6 から 15 バイト、extent 2 は 0x405 から 11 バイト。つなげてから長さで区切る</text>
+  <text x="20" y="80" fill="#333">extent 1 (15 バイト)</text>
+  <text x="500" y="80" fill="#333">extent 2 (11 バイト)</text>
+  <g stroke="#333" font-family="monospace" text-anchor="middle" font-size="12">
+    <rect x="20" y="90" width="120" height="34" fill="#cfe3ff"/><text x="80" y="112">00 00 00 09</text>
+    <rect x="140" y="90" width="300" height="34" fill="#d6f0d0"/><text x="290" y="112">26 01 54 48 55 4D 42 2D 41</text>
+    <rect x="440" y="90" width="60" height="34" fill="#ffd9a8"/><text x="470" y="112">00 00</text>
+    <rect x="500" y="90" width="60" height="34" fill="#ffd9a8"/><text x="530" y="112">00 09</text>
+    <rect x="560" y="90" width="240" height="34" fill="#d6f0d0"/><text x="680" y="112">02 01 54 48 55 4D 42 2D 42</text>
+  </g>
+  <line x1="500" y1="84" x2="500" y2="134" stroke="#c33" stroke-width="2" stroke-dasharray="4 3"/>
+  <g fill="#222" font-size="11" text-anchor="middle">
+    <text x="80" y="146">長さ 9</text>
+    <text x="290" y="146">NAL 1: 種類 19 (IDR_W_RADL)</text>
+    <text x="500" y="146">長さ 9 (2 つに分かれる)</text>
+    <text x="680" y="146">NAL 2: 種類 1 (TRAIL_R)</text>
+  </g>
+  <path d="M440 160 L440 170 L560 170 L560 160" fill="none" stroke="#c96"/>
+  <text x="20" y="200" fill="#333">extent ごとに NAL ユニットを探すと、extent 1 の終わりで長さが 2 バイトしか無く、読み違える。</text>
+  <text x="20" y="222" fill="#333">1 つの item の中のバイトの順は extent の並び。NAL ユニットの区切りは、つなげた後の長さで決まる。</text>
+  <text x="20" y="244" fill="#666" font-size="11">NAL の中身はテスト用の文字列 (THUMB-A、THUMB-B) で、復号できるデータではない</text>
+</svg>

@@ -42,7 +42,7 @@ composer を使わないときは、それぞれを clone して include_path �
 | [利用方](https://github.com/yoya/IO_HEIF/wiki/Usage) | HEVC と HEIC の変換、継承したメソッドのコード例 |
 | [機能](https://github.com/yoya/IO_HEIF/wiki/API) | IO_HEIF が足したメソッドの一覧 |
 | [サンプル一覧](https://github.com/yoya/IO_HEIF/wiki/Samples) | `sample/` のスクリプトの使い方と出力例 |
-| [HEIF 形式](https://github.com/yoya/IO_HEIF/wiki/Format) | HEIF の構造の解説 (入門から実務まで、図付き) |
+| [HEIF 形式](https://github.com/yoya/IO_HEIF/wiki/Format) | HEIF の構造の解説 (入門から実務まで。item・property・参照・ブランドの全一覧、特別な値、実装による違い、脆弱性、図付き) |
 
 # 関連ライブラリ
 

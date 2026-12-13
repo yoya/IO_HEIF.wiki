@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" font-family="sans-serif" font-size="12">
+  <rect width="820" height="250" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">irot と imir の値 (libheif 1.23.7 の解釈)</text>
+  <text x="20" y="48" fill="#666" font-size="11">どちらも 1 バイトで、FullBox ではない。irot は下位 2 ビット × 90 度の反時計回り、imir はビット 0 で軸を選ぶ</text>
+  <g font-size="40" font-weight="bold" fill="#2a5" text-anchor="middle">
+    <rect x="30" y="70" width="80" height="80" fill="#f4f4f4" stroke="#999"/><text x="70" y="125">F</text>
+    <rect x="130" y="70" width="80" height="80" fill="#f4f4f4" stroke="#999"/><text x="170" y="125" transform="rotate(-90 170 110)">F</text>
+    <rect x="230" y="70" width="80" height="80" fill="#f4f4f4" stroke="#999"/><text x="270" y="125" transform="rotate(180 270 110)">F</text>
+    <rect x="330" y="70" width="80" height="80" fill="#f4f4f4" stroke="#999"/><text x="370" y="125" transform="rotate(90 370 110)">F</text>
+    <rect x="500" y="70" width="80" height="80" fill="#f4f4f4" stroke="#999"/><text x="540" y="125">F</text>
+    <rect x="600" y="70" width="80" height="80" fill="#f4f4f4" stroke="#999"/><text x="640" y="125" transform="translate(0 220) scale(1 -1)">F</text>
+    <rect x="700" y="70" width="80" height="80" fill="#f4f4f4" stroke="#999"/><text x="740" y="125" transform="translate(1480 0) scale(-1 1)">F</text>
+  </g>
+  <g text-anchor="middle" fill="#222" font-family="monospace">
+    <text x="70" y="172">元</text><text x="170" y="172">irot 1</text><text x="270" y="172">irot 2</text><text x="370" y="172">irot 3</text>
+    <text x="540" y="172">元</text><text x="640" y="172">imir 0</text><text x="740" y="172">imir 1</text>
+  </g>
+  <g text-anchor="middle" fill="#555" font-size="11">
+    <text x="170" y="190">90 度 左回り</text><text x="270" y="190">180 度</text><text x="370" y="190">270 度 左回り</text>
+    <text x="640" y="190">上下の反転</text><text x="740" y="190">左右の反転</text>
+  </g>
+  <line x1="450" y1="64" x2="450" y2="200" stroke="#ccc"/>
+  <text x="20" y="226" fill="#333">IO_ISOBMFF は irot を angle (0〜3) として読み、imir は読まずに元のバイト列を写す</text>
+  <text x="20" y="244" fill="#666" font-size="11">imir の 0 と 1 の意味は libheif の heif_properties.h の列挙による</text>
+</svg>

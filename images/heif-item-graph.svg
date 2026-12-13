@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" font-family="sans-serif" font-size="12">
+  <rect width="820" height="360" fill="#fff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker></defs>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">multi.heic の item と参照</text>
+  <text x="20" y="48" fill="#666" font-size="11">青は符号化の item (hvc1)、緑は派生の item (grid)、灰はメタデータの item (Exif)。矢印は iref の from から to</text>
+  <rect x="330" y="70" width="160" height="50" fill="#d6f0d0" stroke="#333" rx="4"/>
+  <text x="410" y="92" text-anchor="middle" fill="#222">item 1 grid (pitm)</text>
+  <text x="410" y="110" text-anchor="middle" fill="#555" font-size="11">idat の 8 バイト、64×48</text>
+  <g fill="#cfe3ff" stroke="#333">
+    <rect x="180" y="200" width="100" height="44" rx="4"/><rect x="300" y="200" width="100" height="44" rx="4"/>
+    <rect x="420" y="200" width="100" height="44" rx="4"/><rect x="540" y="200" width="100" height="44" rx="4"/>
+    <rect x="30" y="70" width="140" height="44" rx="4"/><rect x="660" y="60" width="140" height="44" rx="4"/><rect x="660" y="130" width="140" height="44" rx="4"/>
+  </g>
+  <rect x="30" y="150" width="140" height="44" rx="4" fill="#e8e8e8" stroke="#333"/>
+  <g text-anchor="middle" fill="#222">
+    <text x="230" y="220">item 2</text><text x="350" y="220">item 3</text><text x="470" y="220">item 4</text><text x="590" y="220">item 5</text>
+    <text x="100" y="90">item 6 サムネイル</text><text x="730" y="80">item 7 透過</text><text x="730" y="150">item 8 深度</text>
+    <text x="100" y="170">item 9 Exif</text>
+  </g>
+  <g text-anchor="middle" fill="#555" font-size="11">
+    <text x="230" y="236">タイル 32×24</text><text x="350" y="236">タイル</text><text x="470" y="236">タイル</text><text x="590" y="236">タイル</text>
+    <text x="100" y="106">16×12、extent 2 つ</text><text x="730" y="96">auxC auxid:1</text><text x="730" y="166">auxC auxid:2</text>
+    <text x="100" y="186">4 バイト</text>
+  </g>
+  <g stroke="#555" fill="none" marker-end="url(#a)">
+    <path d="M370 120 L235 198"/><path d="M395 120 L352 198"/><path d="M425 120 L468 198"/><path d="M450 120 L585 198"/>
+    <path d="M170 92 L328 92"/><path d="M660 82 L492 88"/><path d="M660 150 L492 110"/><path d="M170 172 L330 112"/>
+  </g>
+  <g fill="#c33" font-family="monospace" font-size="11">
+    <rect x="500" y="148" width="150" height="16" fill="#fff"/><text x="505" y="160">dimg (1 → 2, 3, 4, 5)</text><text x="200" y="86">thmb</text><text x="560" y="74">auxl</text><text x="560" y="140">auxl</text><text x="215" y="140">cdsc</text>
+  </g>
+  <text x="20" y="282" fill="#333">dimg は 1 本の参照に to の item を並べる。並びがタイルの順 (左上から行ごと): 2 3 / 4 5</text>
+  <text x="20" y="304" fill="#333">thmb、auxl、cdsc は、サムネイル、補助画像、メタデータの側から、説明する画像 (item 1) を指す</text>
+  <text x="20" y="326" fill="#333">dimg だけは向きが逆で、派生画像 (item 1) から材料の画像を指す</text>
+  <text x="20" y="348" fill="#666" font-size="11">タイルの infe の flags は 0 (隠し item の印は立っていない)</text>
+</svg>
