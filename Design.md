@@ -8,7 +8,7 @@
 
 | クラス | 役割 |
 |---|---|
-| `IO_HEIF` | `IO_ISOBMFF` の派生。`fromHEVC()`, `toHEVC()`, `getHEVCBuildInfo()` を足す |
+| `IO_HEIF` | `IO_ISOBMFF` の派生。`fromHEVC()`, `toHEVC()`, `getHEVC()`, `getHEVCBuildInfo()` を足す |
 | `IO_HEIF_HEVC` | IO_HEVC で HEVC を解釈し、fromHEVC に要るもの (mdat のデータ、ispe、pasp、hvcC) を作る |
 | `IO_ISOBMFF` (別パッケージ) | box の木の parse / build / dump / tree、iloc のオフセットの書き直し |
 | `IO_HEVC`, `IO_HEVC_Bit` (別パッケージ) | HEVC の NAL ユニットと SPS の解釈 |
@@ -18,14 +18,14 @@
 
 ```
 IO_ISOBMFF          box の parse / build / dump / tree、iloc の書き直し
- ├─ IO_HEIF         fromHEVC(), toHEVC(), getHEVCBuildInfo() を足す
+ ├─ IO_HEIF         fromHEVC(), toHEVC(), getHEVC(), getHEVCBuildInfo() を足す
  └─ IO_AVIF         何も足さない
 ```
 
 - `IO_HEIF` は `IO_ISOBMFF` のメソッドを上書きしていません。`parse()`, `build()`, `dump()`, `tree()`, `getBoxesByTypes()` などはすべて IO_ISOBMFF のものです。
   box の配列のキー、`propTree` / `itemTree` の形、オプション、既知の制限は [IO_ISOBMFF の設計](https://github.com/yoya/IO_ISOBMFF/wiki/Design) を見てください。
 - `fromHEVC()` は、IO_ISOBMFF の box の配列の形で木を組み立てて `boxTree` に入れます。書き出しは IO_ISOBMFF の `build()` です。
-- `toHEVC()` は、IO_ISOBMFF が parse した `boxTree` と `_isobmffData` を直接読みます。
+- `toHEVC()` と `getHEVC()` は、IO_ISOBMFF が parse した `boxTree` と `_isobmffData` を直接読みます。`fromHEVC()` で作った木では、`_isobmffData` の代わりに mdat の `data` を読みます。
 - `sample/` の heifdump, heiftree, heifitems, heifprops, heifrebuild, heifdelbox, heifaddiccp は、IO_ISOBMFF の `isobmff*.php` のクラス名を `IO_HEIF` に替えたものです。
 
 ## fromHEVC が作る box
@@ -64,23 +64,25 @@ mdat は meta より前に置きます。
 
    | RoleType | 選ぶ item |
    |---|---|
-   | `master`, `primary`, `pitm` | pitm の item |
+   | `master`, `primary`, `pitm` | pitm の item。pitm の box がちょうど 1 つでないと例外 |
    | `thumbnail`, `thmb` | thmb の fromItemID (サムネイルの item)。thmb の box がちょうど 1 つでないと例外 |
    | `aux`, `auxl`, `auxiliary` | auxC の `auxType` が `$opts["urn"]` と同じ item のうち最初のもの。`urn` が無いと例外 |
 
-   知らない RoleType や、item が決まらないときは例外です。
-3. その item の hvcC の NAL ユニットを、配列の順に、それぞれ開始コード `00 00 00 01` を付けて出します。
-4. iloc の extent のデータを順につなぎ、4 バイトの長さ + NAL ユニットの列として読み、それぞれ開始コードを付けて出します。
-   長さが残りより長い NAL ユニットは出しません。
+   知らない RoleType や、item が決まらないとき、その item に iloc か hvcC が無いときは例外です。
+3. その item の hvcC の NAL ユニットを、配列の順に、それぞれ開始コード `00 00 00 01` を付けて並べます。
+4. iloc の extent のデータを順につなぎます。construction_method 0 はファイルの先頭から、1 は idat の中身 (ヘッダの直後) の先頭から数えます。
+   外部参照 (data_reference_index が 0 以外)、それ以外の construction_method、idat が 1 つでないとき、extent が範囲の外に出るときは例外です。
+5. つないだデータを、hvcC の `lengthSizeMinusOne` から決まる長さの欄 (1、2、4 バイト) + NAL ユニットの列として読み、それぞれ開始コードを付けて並べます。
+   長さの欄が 3 バイト、データが空、長さの欄や NAL ユニットが途中で切れているときは例外です。
 
-出力は標準出力に書き (`echo`)、返り値はありません。
+`getHEVC()` はこの結果を文字列で返します。`toHEVC()` は `getHEVC()` の結果を標準出力に書き (`echo`)、返り値はありません。全体を作り終えてから書くので、例外のときは何も出しません。
 
 ## getHEVCBuildInfo の返り値
 
 | キー | 内容 |
 |---|---|
-| `iloc` | item ID → `["extents" => [[オフセット, 長さ], ...]]`。オフセットは base_offset + extent_offset |
-| `ipco` | property 番号 (1 から) → `["type" => type, ...]`。hvcC は `nals` (NAL ユニットのバイト列の配列)、`profile`, `chrome` (chromaFormat)、ispe は `width`, `height`、auxC は `auxType`, `auxSubType` |
+| `iloc` | item ID → `["extents" => [[オフセット, 長さ], ...]]`。オフセットは base_offset + extent_offset。construction_method と data_reference_index が 0 でなければ、`constructionMethod`, `dataReferenceIndex` も入る |
+| `ipco` | property 番号 (1 から) → `["type" => type, ...]`。hvcC は `nals` (NAL ユニットのバイト列の配列)、`profile`, `chrome` (chromaFormat)、長さの欄が 4 バイトでなければ `lengthSize`、ispe は `width`, `height`、auxC は `auxType`, `auxSubType` |
 | `ipma` | item ID → property 番号の配列 |
 | `hvcC` | item ID → その item の hvcC の `ipco` の要素 |
 | `auxC` | item ID → その item の auxC の `ipco` の要素 |
@@ -92,8 +94,7 @@ mdat は meta より前に置きます。
 - IO_ISOBMFF の制限をそのまま受け継ぐ ([IO_ISOBMFF の既知の制限](https://github.com/yoya/IO_ISOBMFF/wiki/Design#既知の制限))。
 - `fromHEVC()` は最初の IDR の NAL ユニット 1 つだけを使う。複数のスライスに分かれたピクチャは壊れた画像になり、SEI なども入らない。
 - `fromHEVC()` は clap を作らない。SPS の conformance window で切り取る大きさのストリームでは、ispe が切り取る前の大きさになる。
-- `toHEVC()` は hvcC を持つ item だけを取り出せる。hvcC の無い item (grid などの派生画像や Exif) を指定すると、警告が出たうえで、データがそのまま出る。grid は元のタイルの item を指定する。
-- `toHEVC()` は iloc の construction_method を見ない。idat にある item は正しく取り出せない。
-- `toHEVC()` はデータの NAL ユニットの長さを 4 バイトとして読む (hvcC の `lengthSizeMinusOne` を見ない)。
-- `toHEVC()` は結果を返さずに標準出力に書く。文字列で欲しいときは `ob_start()` で受ける。
+- `fromHEVC()` は VPS、SPS、PPS がそろっていないと、欠けている種類を示す例外 (`missing HEVC parameter set: PPS` など) を投げる。
+- `toHEVC()` は hvcC を持つ item だけを取り出せる。hvcC の無い item (grid などの派生画像や Exif) を指定すると例外になる。grid は元のタイルの item を指定する。
+- `toHEVC()` は結果を返さずに標準出力に書く。文字列で欲しいときは `getHEVC()` を使う。
 - サムネイルが複数あるファイルでは `RoleType` の `thumbnail` は使えない (`ItemID` で指定する)。

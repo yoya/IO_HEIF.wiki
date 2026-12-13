@@ -23,7 +23,7 @@ file_put_contents('output.heic', $heif->build());
 
 ## HEIC → HEVC
 
-`toHEVC()` は結果を返さずに標準出力に書くので、ファイルにするときは `ob_start()` で受けます。
+`toHEVC()` は結果を返さずに標準出力に書くので、ファイルにするときは `ob_start()` で受けます。文字列で受け取るなら、同じ `$opts` で `getHEVC()` を呼びます。
 
 ```php
 $heif = new IO_HEIF();

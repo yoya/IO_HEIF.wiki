@@ -9,12 +9,13 @@ IO_HEIF が足したメソッドの一覧です。fromHEVC が作る box と toH
 
 | メソッド | 内容 |
 |---|---|
-| `fromHEVC($hevcdata, $opts = array())` | HEVC のバイトストリーム (Annex B) の最初の IDR ピクチャから、1 枚の画像の box の木を `boxTree` に入れる。書き出すには続けて `build()`。`$opts` は使わない |
-| `toHEVC($opts = array())` | 選んだ item を HEVC のバイトストリームで標準出力に書く。返り値は無い。`$opts` は下の表 |
+| `fromHEVC($hevcdata, $opts = array())` | HEVC のバイトストリーム (Annex B) の最初の IDR ピクチャから、1 枚の画像の box の木を `boxTree` に入れる。書き出すには続けて `build()`。VPS・SPS・PPS のどれかが無いと例外。`$opts` は使わない |
+| `toHEVC($opts = array())` | `getHEVC($opts)` の結果を標準出力に書く。返り値は無い。例外のときは何も書かない |
+| `getHEVC($opts = array())` | 選んだ item を HEVC のバイトストリームにして文字列で返す。`$opts` は下の表 |
 | `getHEVCBuildInfo($boxList)` | iloc・ipco・ipma から、item ごとの extent、property、hvcC、auxC の表を作って返す ([設計](https://github.com/yoya/IO_HEIF/wiki/Design) の「getHEVCBuildInfo の返り値」) |
 | `getHEVCBuildInfoBoxList($boxList)` / `getHEVCBuildInfoBox($box)` | `getHEVCBuildInfo()` の中で使う |
 
-`toHEVC()` の `$opts` です。
+`toHEVC()` と `getHEVC()` の `$opts` です。
 
 | キー | 内容 |
 |---|---|
@@ -30,9 +31,9 @@ IO_HEIF が足したメソッドの一覧です。fromHEVC が作る box と toH
 |---|---|
 | `input($hevcdata)` | IO_HEVC で HEVC を parse して持つ |
 | `getMDATdata()` | 最初の IDR (19、無ければ 20) の NAL ユニットに 4 バイトの長さを付けたもの。どちらも無ければ例外 |
-| `getISPE()` | SPS の画像の大きさの ispe |
+| `getISPE()` | SPS の画像の大きさの ispe。SPS が無ければ例外 |
 | `getPASP()` | 1:1 の pasp |
-| `getHEVCConfig()` | VPS・SPS・PPS から作った hvcC |
+| `getHEVCConfig()` | VPS・SPS・PPS から作った hvcC。どれかが無ければ例外 |
 
 | プロパティ | 内容 |
 |---|---|

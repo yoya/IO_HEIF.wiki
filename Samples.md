@@ -13,7 +13,7 @@
 | `heifdump.php` | `-f <heic> [-t] [-h] [-r] [-d]` | box の木のダンプ |
 | `heiftree.php` | `-f <heic>` | property と item の一覧 |
 | `heifitems.php` | `-f <heic> [-i <itemID>] [-t] [-h] [-r] [-d]` | item に関わる box のダンプ |
-| `heifprops.php` | `-f <heic> [-t] [-h] [-r] [-d]` | ipco の property のダンプ |
+| `heifprops.php` | `-f <heic> [-i <index>] [-t] [-h] [-r] [-d]` | ipco の property のダンプ |
 | `heifrebuild.php` | `-f <heic>` | parse して、そのまま build する |
 | `heifdelbox.php` | `-f <heic> -t <type>[,<type>...] [-d]` | 指定した type の box を消して build する |
 | `heifaddiccp.php` | `-f <heic> -p <icc> [-d]` | ICC プロファイルを足して build する |
@@ -53,7 +53,7 @@ ItemID:1 infe:hvc1 pitm
 
 - 一覧は item ごとに、infe の種類と役割 (`pitm`, `thmb:<元の item>`, `auxl:<元の item>` など) を出します。補助画像なら auxC の種類も出します。
 - `-r` は `master` (`primary`, `pitm`)、`thumbnail` (`thmb`)、`aux` (`auxl`, `auxiliary`。`-u <urn>` で auxC の種類を指定) です。
-- 例外が起きると、メッセージとスタックトレースを標準出力に出して終了コード 1 で終わります。`-r` で出力をリダイレクトしているときは、それがファイルに入るので注意してください。
+- 例外が起きると、標準出力には何も書かず、`ERROR: heiftohevc: <ファイル名>: <メッセージ>` を標準エラーに出して終了コード 1 で終わります。heiffromhevc.php も同じく、エラーは標準エラーに出し、標準出力には HEIC のデータだけを書きます。
 
 ## heifdump.php
 
